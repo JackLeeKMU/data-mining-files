@@ -1,0 +1,51 @@
+Setup check run (UTC): 2026-12-04T07:41:29.429087+00:00
+Project root: C:\Users\xwind\文件\project\dataMining
+Python: 3.14.4
+Random seed: 42
+
+Dataset checks:
+- cross-sectional: 436 x 12 (expected 436 x 12): PASS
+- longitudinal: 373 x 15 (expected 373 x 15): PASS
+
+Missing values and dtypes:
+- cross-sectional: 436 rows, 12 columns
+  ID: dtype=str, missing=0
+  M/F: dtype=str, missing=0
+  Hand: dtype=str, missing=0
+  Age: dtype=int64, missing=0
+  Educ: dtype=float64, missing=201
+  SES: dtype=float64, missing=220
+  MMSE: dtype=float64, missing=201
+  CDR: dtype=float64, missing=201
+  eTIV: dtype=int64, missing=0
+  nWBV: dtype=float64, missing=0
+  ASF: dtype=float64, missing=0
+  Delay: dtype=float64, missing=416
+- longitudinal: 373 rows, 15 columns
+  Subject ID: dtype=str, missing=0
+  MRI ID: dtype=str, missing=0
+  Group: dtype=str, missing=0
+  Visit: dtype=int64, missing=0
+  MR Delay: dtype=int64, missing=0
+  M/F: dtype=str, missing=0
+  Hand: dtype=str, missing=0
+  Age: dtype=int64, missing=0
+  EDUC: dtype=int64, missing=0
+  SES: dtype=float64, missing=19
+  MMSE: dtype=float64, missing=2
+  CDR: dtype=float64, missing=0
+  eTIV: dtype=int64, missing=0
+  nWBV: dtype=float64, missing=0
+  ASF: dtype=float64, missing=0
+
+Package versions:
+- pandas: 3.1.2
+- numpy: 2.5.5
+- scipy: 1.18.1
+- matplotlib: 3.11.2
+- seaborn: 0.13.2
+- scikit-learn: 1.9.1
+- statsmodels: 0.15.0
+- PyYAML: 6.0.4
+- joblib: 1.6.0
+- jupyter: 1.1.1

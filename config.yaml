@@ -1,0 +1,63 @@
+project:
+  name: oasis_dm_project
+
+random_seed: 42
+
+paths:
+  cross_sectional_csv: data/raw/oasis_cross-sectional.csv
+  longitudinal_csv: data/raw/oasis_longitudinal.csv
+  eda_output: outputs/01_eda
+  reproducibility_output: outputs/06_reproducibility
+
+data_expectations:
+  cross_sectional_shape: [436, 12]
+  longitudinal_shape: [373, 15]
+  cross_sectional_required_columns:
+    - ID
+    - M/F
+    - Hand
+    - Age
+    - Educ
+    - SES
+    - MMSE
+    - CDR
+    - eTIV
+    - nWBV
+    - ASF
+    - Delay
+  longitudinal_required_columns:
+    - Subject ID
+    - MRI ID
+    - Group
+    - Visit
+    - MR Delay
+    - M/F
+    - Hand
+    - Age
+    - EDUC
+    - SES
+    - MMSE
+    - CDR
+    - eTIV
+    - nWBV
+    - ASF
+
+eda:
+  numeric_columns:
+    - Age
+    - Educ
+    - SES
+    - MMSE
+    - CDR
+    - eTIV
+    - nWBV
+    - ASF
+  categorical_columns:
+    - M/F
+    - Hand
+    - CDR
+  missingness_comparison_columns:
+    - Age
+    - CDR
+    - nWBV
+  top_missing_patterns: 15

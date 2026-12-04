@@ -1,0 +1,5 @@
+missing_columns,row_count,row_pct
+Delay,216,49.54
+Educ; SES; MMSE; CDR; Delay,181,41.51
+Educ; SES; MMSE; CDR,20,4.59
+SES; Delay,19,4.36

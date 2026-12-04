@@ -1,0 +1,6 @@
+column,category,count,dataset_n
+CDR,0.0,135,436
+CDR,0.5,70,436
+CDR,(Missing),201,436
+CDR,1.0,28,436
+CDR,2.0,2,436

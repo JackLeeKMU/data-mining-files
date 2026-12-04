@@ -1,0 +1,9 @@
+column,category,count,dataset_n
+M/F,F,268,436
+M/F,M,168,436
+Hand,R,436,436
+CDR,0.0,135,436
+CDR,0.5,70,436
+CDR,(Missing),201,436
+CDR,1.0,28,436
+CDR,2.0,2,436

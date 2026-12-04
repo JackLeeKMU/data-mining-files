@@ -1,0 +1,18 @@
+Project: oasis_dm_project
+Timestamp (UTC): 2026-12-04T07:41:29.429087+00:00
+Python: 3.14.4
+Executable: C:\Users\xwind\文件\project\dataMining\.venv\Scripts\python.exe
+Platform: Windows-11-10.0.26300-SP0
+Random seed: 42
+
+Package versions:
+pandas: 3.1.2
+numpy: 2.5.5
+scipy: 1.18.1
+matplotlib: 3.11.2
+seaborn: 0.13.2
+scikit-learn: 1.9.1
+statsmodels: 0.15.0
+PyYAML: 6.0.4
+joblib: 1.6.0
+jupyter: 1.1.1

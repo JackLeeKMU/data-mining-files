@@ -1,0 +1,16 @@
+missingness_variable,compared_variable,rows_with_missingness,rows_without_missingness,n_with_missingness,n_without_missingness,median_with_missingness,median_without_missingness,mann_whitney_p,comparison_status
+Educ,Age,201,235,201,235,23.0,73.0,2.341764263738461e-70,available
+Educ,CDR,201,235,0,235,,0.0,,unavailable: one group has no valid values
+Educ,nWBV,201,235,201,235,0.844,0.747,1.4225371118590164e-62,available
+SES,Age,220,216,220,216,23.0,73.0,2.038847734854171e-60,available
+SES,CDR,220,216,19,216,0.5,0.0,8.429003683987315e-05,available
+SES,nWBV,220,216,220,216,0.842,0.7484999999999999,2.0800969258315945e-50,available
+MMSE,Age,201,235,201,235,23.0,73.0,2.341764263738461e-70,available
+MMSE,CDR,201,235,0,235,,0.0,,unavailable: one group has no valid values
+MMSE,nWBV,201,235,201,235,0.844,0.747,1.4225371118590164e-62,available
+CDR,Age,201,235,201,235,23.0,73.0,2.341764263738461e-70,available
+CDR,CDR,201,235,0,235,,0.0,,unavailable: one group has no valid values
+CDR,nWBV,201,235,201,235,0.844,0.747,1.4225371118590164e-62,available
+Delay,Age,416,20,416,20,56.0,22.0,2.3130973821364756e-06,available
+Delay,CDR,416,20,235,0,0.0,,,unavailable: one group has no valid values
+Delay,nWBV,416,20,416,20,0.8045,0.843,5.673204923725041e-05,available

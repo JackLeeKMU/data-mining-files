@@ -1,0 +1,13 @@
+column,dtype,dataset_n,missing_n,missing_pct,observed_n
+Delay,float64,436,416,95.41,20
+SES,float64,436,220,50.46,216
+CDR,float64,436,201,46.1,235
+Educ,float64,436,201,46.1,235
+MMSE,float64,436,201,46.1,235
+ASF,float64,436,0,0.0,436
+Age,int64,436,0,0.0,436
+Hand,str,436,0,0.0,436
+ID,str,436,0,0.0,436
+M/F,str,436,0,0.0,436
+eTIV,int64,436,0,0.0,436
+nWBV,float64,436,0,0.0,436

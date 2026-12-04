@@ -1,1 +1,3 @@
-./rawData/*.csv
+/data/raw/*.csv
+.env
+.venv/

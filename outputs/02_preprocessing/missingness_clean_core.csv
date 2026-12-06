@@ -1,0 +1,10 @@
+column,dataset_n,missing_n,missing_pct
+Age,198,0,0.0
+Educ,198,0,0.0
+SES,198,18,9.09
+MMSE,198,0,0.0
+CDR,198,0,0.0
+eTIV,198,0,0.0
+nWBV,198,0,0.0
+SubjectID,198,0,0.0
+Sex,198,0,0.0

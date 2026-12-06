@@ -1,0 +1,6 @@
+stage,n,excluded_from_previous_n,age_min,age_max,cdr_missing_n,reason
+raw_source,436,0,18.0,96.0,201,Original cross-sectional rows
+after_mr2_exclusion,416,20,18.0,96.0,181,Excluded repeat scans; retained MR1
+clean_full,235,181,33.0,96.0,0,Excluded rows with structurally missing CDR; no label imputation
+clean_core,198,37,60.0,96.0,0,Restricted to Age >= 60
+clean_core65,183,15,65.0,96.0,0,Age >= 65 sensitivity population

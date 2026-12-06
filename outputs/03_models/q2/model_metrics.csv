@@ -1,0 +1,2 @@
+n,r_squared,adjusted_r_squared,f_statistic,f_p_value,cdr_nested_f,cdr_nested_f_p_value,cdr_delta_r_squared,cdr_coefficients_all_negative,sex_coefficient,sex_p_value,condition_number,max_leverage,high_leverage_05_n,inference_method,diagnostic_flags
+198,0.48775660824609524,0.4744169365858373,36.56436385156604,3.2156127503346034e-26,22.459464461048334,1.7192575457601674e-09,0.11984075263024663,True,-0.0018646265836337068,0.7279696127154667,60.55223547351726,0.07021725288269547,0,OLS,none

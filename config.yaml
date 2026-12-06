@@ -8,10 +8,17 @@ paths:
   longitudinal_csv: data/raw/oasis_longitudinal.csv
   eda_output: outputs/01_eda
   reproducibility_output: outputs/06_reproducibility
+  processed_output: data/processed
+  preprocessing_output: outputs/02_preprocessing
+  interim_output: data/interim
+  q2_model_output: outputs/03_models/q2
+  q2_validation_output: outputs/04_validation/q2
 
 data_expectations:
   cross_sectional_shape: [436, 12]
   longitudinal_shape: [373, 15]
+  cross_sectional_subjects: 416
+  cross_sectional_mr2_rows: 20
   cross_sectional_required_columns:
     - ID
     - M/F
@@ -60,21 +67,26 @@ eda:
     - Age
     - CDR
     - nWBV
+  structural_missing_columns:
+    - Educ
+    - MMSE
+    - CDR
+  age_band_width: 5
   top_missing_patterns: 15
 
 preprocessing:
-  test_size: 0.20
-  cv_folds: 5
+  age_min: 60
+  age_sensitive_min: 65
+  cdr_min_cell_n: 10
   drop_columns:
     - Hand
     - Delay
     - ASF
+  structural_missing_columns:
     - Educ
-    - SES
-  impute_columns:
     - MMSE
-  scale_columns:
-    - Age
-    - MMSE
-    - eTIV
-    - nWBV
+    - CDR
+
+q2:
+  alpha: 0.05
+  etiv_unit_ml: 100

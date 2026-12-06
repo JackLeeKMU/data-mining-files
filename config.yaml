@@ -61,3 +61,20 @@ eda:
     - CDR
     - nWBV
   top_missing_patterns: 15
+
+preprocessing:
+  test_size: 0.20
+  cv_folds: 5
+  drop_columns:
+    - Hand
+    - Delay
+    - ASF
+    - Educ
+    - SES
+  impute_columns:
+    - MMSE
+  scale_columns:
+    - Age
+    - MMSE
+    - eTIV
+    - nWBV

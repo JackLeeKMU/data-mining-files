@@ -1,0 +1,3 @@
+source_column,source_value,encoded_column,encoded_value
+M/F,M,Sex,1
+M/F,F,Sex,0

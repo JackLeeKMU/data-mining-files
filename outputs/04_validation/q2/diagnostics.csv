@@ -1,0 +1,4 @@
+test,n,statistic,p_value,alpha,interpretation
+Shapiro-Wilk studentized residuals,198,0.9897346032695069,0.1685166470611429,0.05,assumption not rejected
+Breusch-Pagan LM,198,2.9814249787444203,0.7028497112486357,0.05,assumption not rejected
+Breusch-Pagan F,198,0.5870554595699781,0.7098942857363297,0.05,assumption not rejected

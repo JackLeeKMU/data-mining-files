@@ -1,0 +1,4 @@
+CDR_group,n,is_reference,dataset_n
+0,98,True,198
+0.5,70,False,198
+>=1,30,False,198

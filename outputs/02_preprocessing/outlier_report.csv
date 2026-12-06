@@ -1,5 +1,5 @@
-column,q1,q3,iqr,lower_bound,upper_bound,outlier_n,action
-Age,24.0,75.0,51.0,-52.5,151.5,0,retain_pending_manual_review
-MMSE,28.0,29.0,1.0,26.5,30.5,67,retain_pending_manual_review
-eTIV,1366.75,1577.25,210.5,1051.0,1893.0,4,retain_pending_manual_review
-nWBV,0.74,0.841,0.10099999999999998,0.5885,0.9924999999999999,0,retain_pending_manual_review
+column,n,q1,q3,iqr,lower_bound,upper_bound,outlier_n,action
+Age,198,71.0,82.0,11.0,54.5,98.5,0,retain_pending_manual_review
+MMSE,198,25.25,29.0,3.75,19.625,34.625,12,retain_pending_manual_review
+eTIV,198,1350.0,1544.25,194.25,1058.625,1835.625,4,retain_pending_manual_review
+nWBV,198,0.7052499999999999,0.766,0.06075000000000008,0.6141249999999998,0.8571250000000001,0,retain_pending_manual_review

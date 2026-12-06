@@ -1,4 +1,4 @@
-Setup check run (UTC): 2026-12-04T07:41:29.429087+00:00
+Setup check run (UTC): 2026-12-06T12:08:37.590809+00:00
 Project root: C:\Users\xwind\文件\project\dataMining
 Python: 3.14.4
 Random seed: 42
@@ -6,6 +6,14 @@ Random seed: 42
 Dataset checks:
 - cross-sectional: 436 x 12 (expected 436 x 12): PASS
 - longitudinal: 373 x 15 (expected 373 x 15): PASS
+
+Cross-sectional subject audit:
+- Unique subjects: 416 (expected 416): PASS
+- MR2 rows by ID: 20
+- MR2 rows by Delay: 20
+- MR2 rows by ID or Delay: 20
+- MR2 marker disagreements: 0
+- MR2 count check: PASS
 
 Missing values and dtypes:
 - cross-sectional: 436 rows, 12 columns

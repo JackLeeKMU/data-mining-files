@@ -1,9 +1,9 @@
 step,rows_before,rows_after,reason,column,action,dataset_n,missing_n,unique_n
-subject_id_extraction,436.0,416.0,Extracted OAS1_xxxx and retained the latest MRI scan per subject,,,,,
-column_dropping,416.0,416.0,"Dropped constant, high-missing, collinear, or unused columns",,,,,
-subject_split,416.0,416.0,Stratified subject split test_size=0.2; no SubjectID appears in both sets,,,,,
+subject_id_extraction,436.0,416.0,Extract OAS1 subject ID and retain MR1 only,,,,,
+cdr_structural_missing_exclusion,416.0,235.0,Exclude missing CDR labels; never impute CDR or MMSE,,,,,
+analysis_population_filter,235.0,198.0,Primary population Age >= 60,,,,,
+sensitivity_population_filter,198.0,183.0,Sensitivity population Age >= 65,,,,,
 column_detail,,,constant,Hand,drop,416.0,0.0,1.0
-column_detail,,,high_missing_or_not_used_in_three_research_questions,Delay,drop,416.0,396.0,15.0
-column_detail,,,high_missing_or_not_used_in_three_research_questions,ASF,drop,416.0,0.0,273.0
-column_detail,,,high_missing_or_not_used_in_three_research_questions,Educ,drop,416.0,181.0,6.0
-column_detail,,,high_missing_or_not_used_in_three_research_questions,SES,drop,416.0,200.0,6.0
+column_detail,,,constant,Delay,drop,416.0,416.0,1.0
+column_detail,,,excluded_by_analysis_design,ASF,drop,416.0,0.0,275.0
+column_detail,,,scan identifier retained only in the audit record,ID,drop,416.0,0.0,416.0

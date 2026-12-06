@@ -1,0 +1,4 @@
+column,dataset_n,missing_n,observed_n,missing_age_min,missing_age_max,all_missing_below_age_min,missing_mask_matches_cdr,imputation
+Educ,416,181,235,18.0,58.0,True,True,not_performed
+MMSE,416,181,235,18.0,58.0,True,True,not_performed
+CDR,416,181,235,18.0,58.0,True,True,not_performed

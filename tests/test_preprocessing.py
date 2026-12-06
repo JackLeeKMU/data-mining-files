@@ -1,59 +1,128 @@
-from pathlib import Path
-
-from pandas import DataFrame
+import pandas as pd
+import pytest
 
 from src.preprocessing import (
+    build_analysis_populations,
     deduplicate_subjects,
     encode_sex,
     extract_subject_id,
-    make_outlier_report,
-    split_by_subject,
+    run_preprocessing,
 )
 
 
-def test_extract_subject_id() -> None:
-    ids = extract_subject_id(
-        DataFrame({"ID": ["OAS1_0001_MR1", "OAS1_0002_MR2"]})["ID"]
-    )
-    assert ids.tolist() == ["OAS1_0001", "OAS1_0002"]
-
-
-def test_encode_sex() -> None:
-    encoded = encode_sex(DataFrame({"M/F": ["M", "F", "M"]})["M/F"])
-    assert encoded.tolist() == [1, 0, 1]
-
-
-def test_deduplicate_keeps_latest_subject_scan() -> None:
-    data = DataFrame(
+def _raw_rows() -> pd.DataFrame:
+    return pd.DataFrame(
         {
-            "ID": ["OAS1_0001_MR1", "OAS1_0001_MR2", "OAS1_0002_MR1"],
-            "Age": [70, 71, 60],
+            "ID": [
+                "OAS1_0001_MR1",
+                "OAS1_0001_MR2",
+                "OAS1_0002_MR1",
+                "OAS1_0003_MR1",
+            ],
+            "M/F": ["M", "M", "F", "F"],
+            "Hand": ["R", "R", "R", "R"],
+            "Age": [70, 71, 55, 66],
+            "Educ": [12, 12, None, 14],
+            "SES": [2, 2, None, 3],
+            "MMSE": [28, 27, None, 29],
+            "CDR": [0.0, None, None, 0.5],
+            "eTIV": [1500, 1490, 1400, 1450],
+            "nWBV": [0.7, 0.69, 0.8, 0.72],
+            "ASF": [1.1, 1.1, 1.2, 1.1],
+            "Delay": [None, 12, None, None],
         }
     )
-    deduplicated, retention = deduplicate_subjects(data)
-    assert len(deduplicated) == 2
-    assert deduplicated.loc[
-        deduplicated["SubjectID"] == "OAS1_0001", "ID"
-    ].tolist() == ["OAS1_0001_MR2"]
-    assert len(retention) == 2
 
 
-def test_subject_split_has_no_overlap() -> None:
-    data = DataFrame(
+def test_extract_subject_id_and_encode_sex() -> None:
+    source = _raw_rows()
+    subject_ids = extract_subject_id(source["ID"])
+    encoded = encode_sex(source["M/F"])
+
+    assert subject_ids.tolist() == [
+        "OAS1_0001",
+        "OAS1_0001",
+        "OAS1_0002",
+        "OAS1_0003",
+    ]
+    assert encoded.tolist() == [1, 1, 0, 0]
+
+
+def test_deduplicate_subjects_excludes_mr2_and_keeps_mr1() -> None:
+    retained, audit = deduplicate_subjects(_raw_rows())
+
+    assert len(retained) == 3
+    assert "OAS1_0001_MR2" not in retained["ID"].tolist()
+    assert audit.loc[audit["SubjectID"] == "OAS1_0001", "kept_id"].item() == (
+        "OAS1_0001_MR1"
+    )
+    assert audit["excluded_mr2_n"].sum() == 1
+
+
+def test_analysis_populations_do_not_impute_structural_missing_values() -> None:
+    source = pd.DataFrame(
         {
-            "SubjectID": [f"OAS1_{index:04d}" for index in range(20)],
-            "CDR": [0.0, 0.5] * 10,
+            "Age": [55, 60, 70],
+            "CDR": [None, 0.0, 0.5],
+            "MMSE": [None, 28, 27],
         }
     )
-    train, test, split_table = split_by_subject(
-        data, test_size=0.20, random_seed=42, cv_folds=5
+
+    clean_full, clean_core, clean_core65 = build_analysis_populations(
+        source, age_min=60, age_sensitive_min=65
     )
-    assert set(train["SubjectID"]).isdisjoint(test["SubjectID"])
-    assert len(split_table) == len(data)
-    assert set(split_table["split"]) == {"train", "test"}
+
+    assert len(clean_full) == 2
+    assert len(clean_core) == 2
+    assert len(clean_core65) == 1
+    assert clean_core["MMSE"].notna().all()
+    assert pd.isna(source.loc[0, "CDR"])
 
 
-def test_outlier_report_returns_iqr_bounds() -> None:
-    data = DataFrame({"Age": [20, 21, 22, 23, 100]})
-    report = make_outlier_report(data, ["Age"])
-    assert report.loc[0, "outlier_n"] == 1
+def test_build_analysis_populations_rejects_reversed_age_thresholds() -> None:
+    with pytest.raises(ValueError, match="age_sensitive_min"):
+        build_analysis_populations(
+            pd.DataFrame({"Age": [60], "CDR": [0]}),
+            age_min=65,
+            age_sensitive_min=60,
+        )
+
+
+def test_run_preprocessing_writes_populations_and_sample_flow(tmp_path) -> None:
+    raw_dir = tmp_path / "data" / "raw"
+    raw_dir.mkdir(parents=True)
+    _raw_rows().to_csv(raw_dir / "oasis_cross-sectional.csv", index=False)
+    (tmp_path / "data").mkdir(exist_ok=True)
+    (tmp_path / "config.yaml").write_text(
+        "\n".join(
+            [
+                "project:",
+                "  name: test",
+                "random_seed: 42",
+                "paths:",
+                "  cross_sectional_csv: data/raw/oasis_cross-sectional.csv",
+                "  processed_output: data/processed",
+                "  preprocessing_output: outputs/02_preprocessing",
+                "  interim_output: data/interim",
+                "preprocessing:",
+                "  age_min: 60",
+                "  age_sensitive_min: 65",
+                "  drop_columns: [Hand, Delay, ASF]",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    result = run_preprocessing(tmp_path)
+
+    assert len(result["deduplicated"]) == 3
+    assert len(result["clean_full"]) == 2
+    assert len(result["clean_core"]) == 2
+    assert len(result["clean_core65"]) == 2
+    assert (
+        tmp_path / "data" / "processed" / "clean_core.csv"
+    ).is_file()
+    flow = pd.read_csv(
+        tmp_path / "outputs" / "02_preprocessing" / "sample_flow.csv"
+    )
+    assert flow["n"].tolist() == [4, 3, 2, 2, 2]

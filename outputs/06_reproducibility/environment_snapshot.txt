@@ -1,7 +1,7 @@
 Project: oasis_dm_project
-Timestamp (UTC): 2026-12-04T07:41:29.429087+00:00
+Timestamp (UTC): 2026-12-06T12:08:37.590809+00:00
 Python: 3.14.4
-Executable: C:\Users\xwind\文件\project\dataMining\.venv\Scripts\python.exe
+Executable: c:\Users\xwind\文件\project\dataMining\.venv\Scripts\python.exe
 Platform: Windows-11-10.0.26300-SP0
 Random seed: 42
 

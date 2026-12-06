@@ -1,0 +1,5 @@
+column,q1,q3,iqr,lower_bound,upper_bound,outlier_n,action
+Age,24.0,75.0,51.0,-52.5,151.5,0,retain_pending_manual_review
+MMSE,28.0,29.0,1.0,26.5,30.5,67,retain_pending_manual_review
+eTIV,1366.75,1577.25,210.5,1051.0,1893.0,4,retain_pending_manual_review
+nWBV,0.74,0.841,0.10099999999999998,0.5885,0.9924999999999999,0,retain_pending_manual_review

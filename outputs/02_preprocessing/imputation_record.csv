@@ -1,0 +1,2 @@
+column,method,training_median,train_imputed_n,test_imputed_n,fit_source
+MMSE,training_median,29.0,145,36,train_only

@@ -2,5 +2,6 @@
 .env
 .venv/
 .ipynb_checkpoints/
+.pytest_cache/
 __pycache__/
 outputs/06_reproducibility/

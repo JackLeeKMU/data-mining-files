@@ -1,0 +1,17 @@
+{
+  "n_total": 168,
+  "n_train": 126,
+  "n_test": 42,
+  "best_model": "LogisticRegression",
+  "test_auc": 0.6164705882352941,
+  "test_auc_ci95": [
+    0.42817647058823527,
+    0.7741764705882352
+  ],
+  "test_pr_auc": 0.4732560699228784,
+  "thresholds": {
+    "Default 0.5": 0.5,
+    "Youden": 0.559184917562902,
+    "Screening (Sens≥80%)": 0.3667399075822632
+  }
+}

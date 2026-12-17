@@ -1,0 +1,8 @@
+{
+  "brier": 0.22736474739919924,
+  "condition_number": 2.287922852329614,
+  "n_high_leverage": 5,
+  "n_cooks_gt_4n": 4,
+  "max_cooks": 0.060620074913724696,
+  "leverage_threshold": 0.05952380952380952
+}

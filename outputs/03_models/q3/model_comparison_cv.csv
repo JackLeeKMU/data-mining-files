@@ -1,0 +1,4 @@
+﻿Model,CV_AUC,BestParams
+LogisticRegression,0.7182395382395381,"{""clf__C"": 100}"
+RandomForest,0.6860317460317461,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}"
+Baseline(prior),0.5,{}

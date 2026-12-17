@@ -1,4 +1,4 @@
-"""Q1 assigned notebook: U1 unsupervised clustering (not early detection).
+"""Q1 assigned notebook: Unsupervised clustering (not early detection).
 Uses the shared preprocessing outputs without altering them.
 """
 from pathlib import Path
